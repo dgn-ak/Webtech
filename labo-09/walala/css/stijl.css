@@ -1,0 +1,126 @@
+/* stijl.css - labo 9, naar Camille Walala (reset.css is linked before this file) */
+
+/* === tokens: seven colours and the thickness of the black line === */
+:root {
+	--zwart: hsl(0 0% 0%);
+	--rood: hsl(4 82% 61%);
+	--crème: hsl(38 35% 94%);
+	--geel: hsl(55 89% 63%);
+	--groen: hsl(176 19% 58%);
+	--roze: hsl(8 41% 76%);
+	--blauw: hsl(219 38% 40%);
+	--lijn: 1rem;
+}
+
+/* === the canvas in the middle of the window (4.7); the lines are its padding and its gap === */
+body{
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body .doek{
+	display: grid;
+	grid-template-columns: 3.5rem 3.5rem 8rem 1fr;
+	gap: var(--lijn);
+	
+	background-color: var(--zwart);
+	width: 40rem;
+	height: 40rem;
+	padding: var(--lijn);
+}
+
+/* === the three columns on the left: blocks, stripes (8.7), yellow === */
+body .doek .blokjes{
+	background-image: repeating-linear-gradient(
+		var(--rood) 0 2.25rem,
+		var(--zwart) 2.25rem 3.25rem 
+	);
+}
+
+body .doek .strepen{
+	background-image: repeating-linear-gradient(135deg, var(--crème) 0 2.25rem, var(--zwart) 2.25rem 3rem);
+}
+
+body .doek .geel{
+	background-color: var(--geel);
+
+}
+
+/* === the panel on the right: a grid inside the grid (4.6) === */
+body .doek .paneel{
+	display: grid;
+	grid-template-columns: 6rem 3rem 1fr;
+	grid-template-rows: 6.5rem 5rem 13.5rem 1fr;
+	gap: var(--lijn);
+}
+
+body .doek .paneel .boven{
+	background-color: var(--groen);
+	grid-column: 1/4;
+}
+
+body .doek .paneel .snippers{
+	background-color: var(--roze);
+	grid-column: 1/4;
+	grid-row: 2;
+	overflow: hidden;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+body .doek .paneel .rood{
+	background-color: var(--rood);
+	grid-column: 3;
+	grid-row: 3/4;
+}
+
+body .doek .paneel .onder{
+	background-color: var(--groen);
+	grid-row: 4;
+}
+
+body .doek .paneel .blauw{
+	background-color: var(--blauw);
+	grid-column: 2/4;
+	grid-row: 4;
+}
+
+/* === nine dashes: move, then turn (8.3) === */
+body .doek .paneel .snippers span{
+	background-color: var(--zwart);
+	width: 2rem;
+	height: 0.75rem;
+}
+
+body .doek .paneel .snippers span:nth-child(3n + 1){
+	transform: rotate(-45deg);
+}
+
+body .doek .paneel .snippers span:nth-child(3n + 2){
+    transform: translateY(-1rem) rotate(15deg);
+}
+
+body .doek .paneel .snippers span:nth-child(3n){
+    transform: translateY(1rem) rotate(-25deg);
+}
+
+/* === squares: two layers of lines (8.7) === */
+body .doek .paneel .ruiten{
+	background-color: var(--crème);
+	grid-column: 1/3;
+	background-image:
+        repeating-linear-gradient(
+            to right,
+            transparent 0 3rem,
+            var(--zwart) 3rem 3.5rem
+        ),
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0 3rem,
+            var(--zwart) 3rem 3.5rem
+        );
+}

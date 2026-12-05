@@ -1,0 +1,236 @@
+/* stijl.css - labo 9, aanmelden (reset.css and fonts.css are linked before this file) */
+
+/* === tokens: colours, the font, sizes, one duration and one curve; accent-color for the checkbox (9.7) === */
+:root {
+	--text-s: 0.8rem;
+	--text-m: 1rem;
+	--text-l: 1.25rem;
+	--text-xl: 1.563rem;
+	--text-xxl: 1.953rem;
+	--text-xxxl: 2.441rem;
+	--space-xs: 0.25rem;
+	--space-s: 0.5rem;
+	--space-m: 1rem;
+	--space-l: 2rem;
+	--space-xl: 4rem;
+
+	--pagina: hsl(230 20% 94%);
+	--paneel: hsl(230 35% 24%);
+	--onderaan: hsl(230 35% 14%);
+	--inkt: hsl(230 30% 94%);
+	--gedempt: hsl(230 15% 72%);
+	--accent: hsl(225 90% 72%);
+	--licht-accent: hsl(225 90% 82%);
+	--veld: hsl(230 25% 30%) ;
+	--lijn: hsl(230 20% 48%);
+	--fout: hsl(15 95% 72%);
+
+	--font-body: "Atkinson Hyperlegible";
+
+	--hoeken: 0.5rem;
+	--duur: 200ms;
+	--curve: ease-out;
+}
+
+/* === base: the phone. The panel fills the window (6.3), with a subtle gradient (8.7) === */
+body{
+	font-family: var(--font-body);
+}
+
+body .paneel{
+	background-image: linear-gradient(
+		to bottom,
+		var(--paneel) 0, 
+		var(--onderaan) 100% 
+	);
+
+	color: var(--inkt);
+	min-height: 100svh;
+
+	padding: var(--space-l);
+}
+
+body .paneel .merk{
+	font-size: var(--text-l);
+	font-weight: bold;
+
+	padding-bottom: var(--space-l);
+}
+
+/* === one focus ring for everything that can take focus (9.7) === */
+body .paneel form .keuze #blijven:focus-visible { /* one ring for the whole page */
+	outline: 0.2rem solid var(--accent);
+	outline-offset: 0.2rem;
+}
+
+/* === the tabs === */
+body .paneel .tabs{
+	display: flex;
+	padding: 0;
+	margin: 0;
+	gap: var(--space-m);
+	list-style: none;
+
+	padding-bottom: var(--space-l);
+}
+
+body .paneel .tabs li a{
+	color: var(--gedempt);
+	font-size: var(--text-s);
+	font-weight: bold;
+	text-transform: uppercase;
+	text-decoration: none;
+	letter-spacing: 0.08em;
+
+	padding-bottom: var(--space-xs);
+	border-bottom: 2px solid transparent;
+}
+
+body .paneel .tabs li a[aria-current="page"]{
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+}
+
+/* === the form: fields, labels, the checkbox === */
+body .paneel form .veld{
+	display: flex;
+	flex-direction: column;
+
+	padding-bottom: var(--space-m);
+}
+
+body .paneel form .veld label{
+	font-size: var(--text-s);
+	font-weight: bold;
+
+	padding-bottom: var(--space-xs);
+}
+
+body .paneel form .veld input{
+	color: var(--inkt);
+	background-color: var(--veld);
+	border: 1px solid var(--lijn);
+	border-radius: var(--hoeken);
+
+	margin-bottom: var(--space-xs);
+	padding-top: var(--space-s);
+	padding-left: var(--space-m);
+	padding-right: var(--space-m);
+	padding-bottom: var(--space-s);
+}
+
+body .paneel form .veld .fout{
+	display: none;
+}
+
+body .paneel form .keuze{
+	display: flex;
+	align-items: center;
+}
+
+body .paneel form .keuze #blijven{
+	height: 1.25rem;
+
+	padding-right: var(--space-s);
+}
+
+body .paneel form .keuze label{
+	font-weight: normal;
+}
+
+/* === errors: hidden until the user has filled in the field wrongly (9.6) === */
+.veld input:invalid{
+    border: 2px solid var(--fout);
+}
+
+.veld:has(input:invalid) > label{
+    color: var(--fout);
+}
+
+.veld:has(input:invalid) > .fout{
+    display: block;
+    color: var(--fout);
+    font-size: var(--text-s);
+}
+
+/* === the button: the transition on the base state (8.2) === */
+body .paneel form button{
+
+	color: var(--onderaan);
+	background-color: var(--accent);
+	font-weight: bold;
+	border: none;
+	border-radius: var(--hoeken);
+	width: 100%;
+	cursor: pointer;
+
+	transition:
+        background-color var(--duur) var(--curve),
+        transform var(--duur) var(--curve);
+
+	margin-bottom: var(--space-l);
+	margin-top: var(--space-xs);
+	padding-top: var(--space-s);
+	padding-left: var(--space-m);
+	padding-right: var(--space-m);
+	padding-bottom: var(--space-s);
+}
+
+body .paneel .vergeten{
+	text-align: center;
+	border-top: 1px solid var(--lijn);
+
+	padding-top: var(--space-l);
+}
+
+body .paneel .vergeten a{
+	font-size: var(--text-s);
+	color: var(--accent);
+	text-decoration: none;
+}
+
+/* === hover only where hovering exists (6.9) === */
+@media (hover: hover) {
+	body main .tabs li a:hover{
+        color: var(--ink);
+    }
+
+	body .paneel form button:hover{
+		background-color: var(--licht-accent);
+	}
+
+	body .paneel .vergeten a:hover{
+		color: var(--licht-accent);
+	}
+}
+
+body main .tabs li a:focus{
+    color: var(--ink);
+}
+
+body .paneel form button:focus{
+		background-color: var(--licht-accent);
+	}
+
+body .paneel .vergeten a:focus{
+		color: var(--licht-accent);
+	}
+
+/* === from 50rem: a card in the middle of the page (6.4) === */
+@media (min-width: 50rem){
+	body{
+		min-height: 100svh;
+		display: grid;
+		place-items: center;
+		background-color: var(--pagina);
+	}
+
+	body .paneel{
+		width: 24rem;
+		min-height: auto;
+		border-radius: var(--hoeken);
+		box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.3);
+	}
+}
+
+/* === reduced motion (8.5) === */
